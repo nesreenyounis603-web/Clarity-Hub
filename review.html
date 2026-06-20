@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Reviews</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(180deg, #C9BEFF, #6367FF);
+            min-height: 100vh;
+        }
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .top h1 {
+            color: white;
+        }
+        .back {
+            text-decoration: none;
+            background: #FFDBFD;
+            color: #6367FF;
+            padding: 12px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        .review-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.1);
+            position: relative;
+        }
+        .review-name {
+            color: #6367FF;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .review-text {
+            color: #555;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+        .review-date {
+            font-size: 12px;
+            color: #aaa;
+            text-align: right;
+            margin-top: 5px;
+        }
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="chat.css">
+<body>
+
+<div class="container">
+    <div class="top">
+        <h1>User Reviews</h1>
+        <a href="chat.html" class="back">Back To Chat</a>
+    </div>
+    <div id="reviewsContainer"></div>
+</div>
+
+<script>
+const container = document.getElementById("reviewsContainer");
+
+// دالة حقيقية تجلب البيانات من السيرفر مباشرة
+async function loadLiveReviews() {
+    try {
+        // بنكلم السيرفر بتاعنا يجيب الآراء المشتركة بين كل الأجهزة
+        const response = await fetch("http://localhost:3000/api/reviews");
+        const data = await response.json();
+
+        if (data.success && data.reviews.length > 0) {
+            container.innerHTML = ""; // مسح الكلام القديم
+            
+            // عرض الآراء من الأحدث للأقدم
+            data.reviews.reverse().forEach(review => {
+                container.innerHTML += `
+                    <div class="review-card">
+                        <div class="review-name">👤 ${review.name}</div>
+                        <div class="review-text">${review.comment}</div>
+                        <div class="review-date">🕒 ${review.date || 'Today'}</div>
+                    </div>
+                `;
+            });
+        } else {
+            showEmptyState();
+        }
+    } catch (error) {
+        console.log("Server off, loading fallback from LocalStorage");
+        loadBackupFromLocalStorage();
+    }
+}
+
+function showEmptyState() {
+    container.innerHTML = `
+        <div class="empty">
+            No reviews yet. Be the first to share your experience! ⭐
+        </div>
+    `;
+}
+
+// حل احتياطي لو السيرفر مش شغال يقرأ من جهازك برضه
+function loadBackupFromLocalStorage() {
+    const backupReviews = JSON.parse(localStorage.getItem("reviews")) || [];
+    if (backupReviews.length === 0) {
+        showEmptyState();
+    } else {
+        container.innerHTML = "";
+        backupReviews.reverse().forEach(review => {
+            // معالجة اختلاف المسميات عشان تظهر البيانات بكل الأحوال
+            const textContent = review.review || review.comment || review.text || "";
+            container.innerHTML += `
+                <div class="review-card">
+                    <div class="review-name">👤 ${review.name}</div>
+                    <div class="review-text">${textContent}</div>
+                </div>
+            `;
+        });
+    }
+}
+
+// تشغيل جلب البيانات فور تحميل الصفحة
+window.onload = loadLiveReviews;
+</script>
+
+</body>
+</html>

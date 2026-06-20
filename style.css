@@ -1,0 +1,157 @@
+@media (max-width:768px){
+
+  .app{
+    width:95%;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .profile-card{
+    flex-direction:column;
+  }
+
+  .settings-card{
+    padding:20px;
+  }
+
+}
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #C9BEFF, #6367FF);
+  font-family: 'Poppins', sans-serif;
+}
+
+.app {
+  text-align: center;
+  color: #FFDBFD;
+}
+
+/* face */
+.face {
+  position: relative;
+  width: 140px;
+  height: 120px;
+  margin: 0 auto;
+}
+
+/* eyes */
+.eyes {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  width: 30px;
+  opacity: 0;
+  animation: showEyes 0.5s forwards;
+  animation-delay: 2s;
+}
+
+.eye {
+  width: 6px;
+  height: 40px;
+  background: #FFDBFD;
+  border-radius: 3px;
+  animation: blink 1.5s infinite;
+}
+
+/* C */
+.mouth {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+  font-size: 90px;
+  opacity: 0;
+  animation: showC 1s forwards, rotateC 1s forwards;
+  animation-delay: 0s, 1s;
+}
+
+/* text */
+.text {
+  margin-top: 40px;
+  font-size: 22px;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  animation-delay: 2.7s;
+}
+
+/* main button */
+.btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border-radius: 25px;
+  border: none;
+  background: #FFDBFD;
+  color: #6367FF;
+  font-size: 16px;
+
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  animation-delay: 3.5s;
+}
+
+/* extra buttons */
+.extra-buttons {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* بدون delay */
+.extra-buttons .btn {
+  opacity: 1;
+  animation: none;
+}
+
+/* Create */
+#createBtn {
+  background: #FFDBFD;
+  color: #6367FF;
+  border: none;
+}
+
+/* Log In (stroke) */
+#loginBtn {
+  background: transparent;
+  color: #FFDBFD;
+  border: 2px solid #FFDBFD;
+}
+
+/* links */
+.extra-buttons a {
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* animations */
+@keyframes blink {
+  0%, 90%, 100% { height: 40px; }
+  50% { height: 10px; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes showC {
+  to { opacity: 1; }
+}
+
+@keyframes rotateC {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(-90deg); }
+}
+
+@keyframes showEyes {
+  to { opacity: 1; }
+}
+

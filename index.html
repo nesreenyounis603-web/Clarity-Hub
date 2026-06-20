@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="face">
+    <div class="eyes">
+      <span class="eye"></span>
+      <span class="eye"></span>
+    </div>
+    <div class="mouth">C</div>
+  </div>
+
+  <p class="text" id="helloText">Hello there!</p>
+  <button class="btn" id="letsGoBtn">Let's go</button>
+
+  <!-- الأزرار -->
+  <div class="extra-buttons" id="extraBtns">
+    <a href="signup.html" class="btn extra" id="createBtn">Create Account</a>
+    <a href="login.html" class="btn extra" id="loginBtn">Log In</a>
+  </div>
+</div>
+
+<script>
+const letsGoBtn = document.getElementById('letsGoBtn');
+const helloText = document.getElementById('helloText');
+const extraBtns = document.getElementById('extraBtns');
+
+// إخفاء الأزرار في البداية
+extraBtns.style.display = "none";
+
+// عند الضغط
+letsGoBtn.addEventListener('click', () => {
+  helloText.style.display = 'none';
+  letsGoBtn.style.display = 'none';
+  extraBtns.style.display = 'flex';
+});
+function applyTheme(){
+  if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+  } else {
+    document.body.classList.remove("dark");
+  }
+}
+applyTheme();
+</script>
+
+</body>
+</html>

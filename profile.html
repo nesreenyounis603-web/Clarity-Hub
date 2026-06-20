@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="chat.css">
+
+<title>Profile</title>
+
+</head>
+
+<body>
+
+<div class="profile-page">
+
+  <!-- TOP BAR -->
+  <div class="top-header">
+
+  <!-- LOGO -->
+  <a href="chat.html" class="logo">
+  Clarity Hub
+</a>
+
+    <div class="mini-profile">
+
+      <img id="topImage"
+      src="https://i.imgur.com/HeIi0wU.png">
+
+      <span id="topName">Mary</span>
+
+    </div>
+
+  </div>
+
+  <!-- CARD -->
+  <div class="profile-card">
+
+    <!-- LEFT -->
+    <div class="profile-left">
+
+      <h2>Account Settings</h2>
+
+      <p>Edit your profile information</p>
+
+      <label>Your Name</label>
+
+      <input type="text"
+      id="name"
+      placeholder="Mary">
+
+      <label>Password</label>
+
+      <input type="password"
+      id="password"
+      placeholder="********">
+
+      <label>Email Address</label>
+
+      <input type="email"
+      id="email"
+      placeholder="mary@gmail.com">
+
+      <div class="buttons">
+
+        <button class="cancel-btn"
+        onclick="window.location.href='chat.html'">
+          Cancel
+        </button>
+
+   <button class="save-btn"
+onclick="saveProfile()">
+Save Changes
+</button>
+  
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="profile-right">
+
+      <img id="preview"
+      src="https://i.imgur.com/HeIi0wU.png">
+
+      <label for="imageInput"
+      class="upload-btn">
+        Upload Picture
+      </label>
+
+      <input type="file"
+      id="imageInput"
+      accept="image/*">
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  
+
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const topImage = document.getElementById("topImage");
+const topName = document.getElementById("topName");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+
+/* LOAD DATA */
+if(localStorage.getItem("profileImage")){
+  preview.src = localStorage.getItem("profileImage");
+  topImage.src = localStorage.getItem("profileImage");
+}
+
+if(localStorage.getItem("profileName")){
+  nameInput.value = localStorage.getItem("profileName");
+  topName.innerHTML = localStorage.getItem("profileName");
+}
+
+if(localStorage.getItem("profileEmail")){
+  emailInput.value = localStorage.getItem("profileEmail");
+}
+
+if(localStorage.getItem("profilePassword")){
+  passwordInput.value = localStorage.getItem("profilePassword");
+}
+
+/* AUTO SAVE TEXT INPUTS */
+nameInput.addEventListener("input", function(){
+  localStorage.setItem("profileName", this.value);
+  topName.innerHTML = this.value;
+});
+
+emailInput.addEventListener("input", function(){
+  localStorage.setItem("profileEmail", this.value);
+});
+
+passwordInput.addEventListener("input", function(){
+  localStorage.setItem("profilePassword", this.value);
+});
+
+/* IMAGE AUTO SAVE */
+imageInput.addEventListener("change", function(){
+
+  const file = this.files[0];
+
+  if(file){
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+      preview.src = e.target.result;
+      topImage.src = e.target.result;
+
+      localStorage.setItem("profileImage", e.target.result);
+    }
+
+    reader.readAsDataURL(file);
+    
+  }
+
+});
+function applyTheme(){
+  if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+  } else {
+    document.body.classList.remove("dark");
+  }
+}
+applyTheme();
+
+</script>
+
+</body>
+</html>

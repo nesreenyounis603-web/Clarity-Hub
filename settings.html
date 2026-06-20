@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="chat.css">
+
+<title>Settings</title>
+
+</head>
+
+<body>
+
+<div class="settings-page">
+
+  <!-- LOGO -->
+  <a href="chat.html" class="logo">
+    Clarity Hub
+  </a>
+
+  <!-- TOP -->
+  <div class="settings-header">
+
+    <h1>Settings</h1>
+
+    <div class="profile-small">
+
+      <img id="userImage"
+      src="https://i.imgur.com/HeIi0wU.png">
+
+      <span id="userName">Mary</span>
+
+    </div>
+
+  </div>
+
+  <!-- SETTINGS CARD -->
+  <div class="settings-card">
+
+    <div class="setting-row">
+
+      <div>
+        <h3>Dark Mode</h3>
+        <p>Enable dark appearance</p>
+      </div>
+
+      <input type="checkbox" id="darkToggle">
+
+    </div>
+
+    <div class="setting-row">
+
+      <div>
+        <h3>Notifications</h3>
+        <p>Receive important updates</p>
+      </div>
+
+      <input type="checkbox" checked>
+
+    </div>
+
+    <div class="setting-row">
+
+      <div>
+        <h3>Language</h3>
+        <p>Select your language</p>
+      </div>
+
+      <select>
+        <option>English</option>
+        <option>Arabic</option>
+      </select>
+
+    </div>
+
+    <div class="setting-row">
+
+      <div>
+        <h3>Support</h3>
+        <p>Contact support team</p>
+      </div>
+
+      <button onclick="alert('Support Coming Soon')">
+        Open
+      </button>
+
+    </div>
+
+    <div class="setting-row">
+
+      <div>
+        <h3>Remove Account</h3>
+        <p>Permanently delete your account</p>
+      </div>
+
+      <button class="remove-btn"
+      onclick="removeAccount()">
+        Remove
+      </button>
+
+    </div>
+
+    <button class="logout-btn"
+    onclick="logout()">
+      Logout
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+/* PROFILE LOAD */
+if(localStorage.getItem("profileImage")){
+  document.getElementById("userImage").src =
+  localStorage.getItem("profileImage");
+}
+
+if(localStorage.getItem("profileName")){
+  document.getElementById("userName").innerHTML =
+  localStorage.getItem("profileName");
+}
+
+/* ⭐ APPLY THEME GLOBAL */
+function applyTheme(){
+
+  if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+    document.getElementById("darkToggle").checked = true;
+  } else {
+    document.body.classList.remove("dark");
+    document.getElementById("darkToggle").checked = false;
+  }
+
+}
+
+/* RUN ON LOAD */
+applyTheme();
+
+/* TOGGLE DARK MODE */
+document.getElementById("darkToggle").addEventListener("change", function(){
+
+  if(this.checked){
+    localStorage.setItem("theme","dark");
+  } else {
+    localStorage.setItem("theme","light");
+  }
+
+  applyTheme();
+
+});
+
+/* LOGOUT */
+function logout(){
+
+  const confirmLogout =
+  confirm("Are you sure you want to logout?");
+
+  if(confirmLogout){
+    window.location.href = "index.html";
+  }
+
+}
+
+/* REMOVE ACCOUNT */
+function removeAccount(){
+
+  const confirmDelete =
+  confirm("Delete account permanently?");
+
+  if(confirmDelete){
+    localStorage.clear();
+    window.location.href = "signup.html";
+  }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="auth.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="screen">
+
+  <div class="card">
+
+    <h2>Welcome Back</h2>
+
+    <p class="sub">
+      Ready to continue your journey?
+    </p>
+
+    <!-- EMAIL -->
+    <input
+    type="email"
+    id="email"
+    placeholder="Enter email">
+
+    <!-- PASSWORD -->
+    <div class="password-box">
+
+      <input
+      type="password"
+      id="password"
+      placeholder="Password">
+
+      <i
+      class="fa-regular fa-eye"
+      onclick="togglePassword()"></i>
+
+    </div>
+
+    <!-- ROW -->
+    <div class="row">
+
+      <label class="remember">
+
+        <input type="checkbox">
+
+        Remember me
+
+      </label>
+
+      <a href="forgot.html"
+      class="forgot">
+
+        Forgot password?
+
+      </a>
+
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    <!-- FACEBOOK -->
+    <div class="social-btn facebook"
+    id="facebookLogin">
+
+      <i class="fa-brands fa-facebook-f"></i>
+
+      Continue with Facebook
+
+    </div>
+
+    <!-- GOOGLE -->
+    <div class="social-btn google"
+    id="googleLogin">
+
+      <i class="fa-brands fa-google"></i>
+
+      Continue with Google
+
+    </div>
+
+    <!-- GITHUB -->
+    <div class="social-btn github"
+    id="githubLogin">
+
+      <i class="fa-brands fa-github"></i>
+
+      Continue with GitHub
+
+    </div>
+
+    <!-- BOTTOM -->
+    <p class="bottom">
+
+      Don’t have an account?
+
+      <a href="signup.html">
+
+        Sign up
+
+      </a>
+
+    </p>
+
+  </div>
+
+</div>
+
+<!-- PASSWORD TOGGLE -->
+<script>
+
+function togglePassword() {
+
+  const pass =
+  document.getElementById("password");
+
+  const icon =
+  document.querySelector(".password-box i");
+
+  if (pass.type === "password") {
+
+    pass.type = "text";
+
+    icon.classList.remove("fa-eye");
+
+    icon.classList.add("fa-eye-slash");
+
+  }
+
+  else {
+
+    pass.type = "password";
+
+    icon.classList.remove("fa-eye-slash");
+
+    icon.classList.add("fa-eye");
+
+  }
+
+}
+
+</script>
+
+<!-- FIREBASE -->
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+
+import {
+
+  getAuth,
+
+  signInWithPopup,
+
+  GoogleAuthProvider,
+
+  FacebookAuthProvider,
+
+  GithubAuthProvider
+
+}
+
+from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+const firebaseConfig = {
+
+  apiKey:
+  "AIzaSyB6OjDrM8mEP6Ohfi9x3n5VSyxJ9mx44OU",
+
+  authDomain:
+  "login-ec3e9.firebaseapp.com",
+
+  projectId:
+  "login-ec3e9",
+
+  storageBucket:
+  "login-ec3e9.firebasestorage.app",
+
+  messagingSenderId:
+  "407264316741",
+
+  appId:
+  "1:407264316741:web:f8db635cb18fa99627822c"
+
+};
+
+const app =
+initializeApp(firebaseConfig);
+
+const auth =
+getAuth(app);
+
+
+
+// ================= GOOGLE =================
+
+const googleProvider =
+new GoogleAuthProvider();
+
+const googleBtn =
+document.getElementById("googleLogin");
+
+googleBtn.addEventListener("click", () => {
+
+  signInWithPopup(auth, googleProvider)
+
+  .then((result) => {
+
+    window.location.href = "chat.html";
+
+  })
+
+  .catch((error) => {
+
+    console.log(error);
+
+    alert(error.message);
+
+  });
+
+});
+
+
+
+// ================= FACEBOOK =================
+
+const facebookProvider =
+new FacebookAuthProvider();
+
+const facebookBtn =
+document.getElementById("facebookLogin");
+
+facebookBtn.addEventListener("click", () => {
+
+  signInWithPopup(auth, facebookProvider)
+
+  .then((result) => {
+
+    window.location.href = "chat.html";
+
+  })
+
+  .catch((error) => {
+
+    console.log(error);
+
+    alert(error.message);
+
+  });
+
+});
+
+
+
+// ================= GITHUB =================
+
+const githubProvider =
+new GithubAuthProvider();
+
+const githubBtn =
+document.getElementById("githubLogin");
+
+githubBtn.addEventListener("click", () => {
+
+  signInWithPopup(auth, githubProvider)
+
+  .then((result) => {
+
+    window.location.href = "chat.html";
+
+  })
+
+  .catch((error) => {
+
+    console.log(error);
+
+    alert(error.message);
+
+  });
+
+});
+function applyTheme(){
+  if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+  } else {
+    document.body.classList.remove("dark");
+  }
+}
+applyTheme();
+</script>
+
+</body>
+</html>
